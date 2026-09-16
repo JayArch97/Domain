@@ -1,3 +1,4 @@
+import { NavigationHeaderMenu } from "@/app/app_wide_componente/navigation_menu";
 import {
   Card,
   CardContent,
@@ -6,39 +7,35 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { loneliness } from "../texts/loneliness";
 
-export function Loneliness() {
+export default function Loneliness() {
+  const formatted = loneliness.replace(/\n(?=\S)/g, " "); // newline followed by text -> space
+
   return (
-    <div className="">
-      <Card className="w-[calc(50%)] mx-auto mt-4">
+    <div
+      className="
+      absolute top-0 z-[-2] h-screen w-screen
+      opacity-90
+      bg-[url('/assets/wallhaven-28gxyy.jpg')]
+      bg-[length:100%_auto] bg-no-repeat bg-center
+
+      "
+    >
+      <NavigationHeaderMenu />
+      <Card className="w-[calc(50%)] mx-auto mt-4 max-h-[50vh] overflow-y-scroll">
         <CardHeader>
-          <CardTitle>Loneliness</CardTitle>
+          <CardTitle className="font-heading text-2xl">Loneliness</CardTitle>
           <CardDescription>
             Is this the only way to be good at something?
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <h2 className="font-heading text-2xl underline mt-2 mb-2">
+          <h2 className="font-heading text-lg underline mt-2 mb-2">
             By Design or Poor Choices
           </h2>
-          <p className="whitespace-pre-wrap">
-            {"\t"}I am 29 years old and I have left social media completely. I
-            don't text anyone during the day or night. I don't hang out with the
-            little friends I do have and I don't interact with people when I go
-            do my daily activities. Work, supermarket, gym etc. Now it sounds
-            sad until but this is all by choice. I never really fit in with the
-            crowd but I was always good at masking that I did fit in and liked
-            what everyone else liked.I am unclear of how many people like me are
-            out there just wearing a mask to fit in. I guess that is the
-            contract we signed when we were brought into this world.
-            <br />
-            <br />
-            {"\t"} I guess
-            <br />
-            <br />
-          </p>
+          <p className="whitespace-pre-wrap">{formatted}</p>
         </CardContent>
-
         <CardFooter className="flex-col gap-2"></CardFooter>
       </Card>
     </div>

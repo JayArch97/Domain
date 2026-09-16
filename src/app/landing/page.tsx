@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Typewriter from "@/animations/Typewriter";
+import Typewriter from "@/animations/typewriter";
 import NeoLandingPage from "@/assets/neo-landing-page.png";
 import { NavLink } from "react-router";
 import { NavigationHeaderMenu } from "../app_wide_componente/navigation_menu";

@@ -52,8 +52,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const setTheme = React.useCallback((next: Theme) => {
     setThemeState(next);
-    // Persisting only explicit choices keeps the inline boot script in
-    // index.html in sync: no stored value means "follow the OS".
+    // Persisting only explicit choices keeps the boot script in
+    // public/theme-init.js in sync: no stored value means "follow the OS".
     if (next === "system") localStorage.removeItem(STORAGE_KEY);
     else localStorage.setItem(STORAGE_KEY, next);
   }, []);

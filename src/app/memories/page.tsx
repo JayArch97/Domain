@@ -1,5 +1,5 @@
 import * as AspectRatio from "@radix-ui/react-aspect-ratio";
-import { Modal } from "./components/modal";
+import { Modal } from "./components/modal.tsx";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "../app_wide_componente/sidebar.tsx";
 
@@ -20,7 +20,7 @@ const images = [
   },
 ];
 
-export function Memories() {
+export default function Memories() {
   return (
     <SidebarProvider>
       <AppSidebar />

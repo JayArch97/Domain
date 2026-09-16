@@ -6,7 +6,7 @@ import sunImage from "@/assets/2k_sun.jpg";
 function RotatingCube() {
   const meshRef = useRef<Mesh>(null);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (meshRef.current) {
       meshRef.current.rotation.x += 1 * delta;
       meshRef.current.rotation.y += 1 * delta;
@@ -25,7 +25,7 @@ function RotationSphere() {
   const texture = useLoader(TextureLoader, sunImage);
   const meshRef = useRef<Mesh>(null);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (meshRef.current) {
       meshRef.current.rotation.y += 1 * delta;
     }

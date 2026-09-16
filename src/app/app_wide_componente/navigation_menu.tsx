@@ -12,7 +12,8 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { ThemeToggle } from "@/app/app_wide_componente/theme_toggle";
+import { GitGraph } from "lucide-react";
+import { ThemeToggle } from "@/app/app_wide_componente/theme-toggle";
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -58,21 +59,17 @@ export function NavigationHeaderMenu() {
       <NavigationMenu className="bg-white dark:bg-black border-2 rounded-md">
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="w-96">
-                <ListItem href="/docs" title="Introduction">
-                  Re-usable components built with Tailwind CSS.
-                </ListItem>
-                <ListItem href="/docs/installation" title="Installation">
-                  How to install dependencies and structure your app.
-                </ListItem>
-                <ListItem href="/docs/primitives/typography" title="Typography">
-                  Styles for headings, paragraphs, lists...etc
-                </ListItem>
-              </ul>
-            </NavigationMenuContent>
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
+            >
+              <div className="flex grid-rows-2">
+                <NavLink to="/git">Code</NavLink>
+                <GitGraph size={20} />
+              </div>
+            </NavigationMenuLink>
           </NavigationMenuItem>
+
           <NavigationMenuItem className="hidden md:flex">
             <NavigationMenuTrigger>Components</NavigationMenuTrigger>
             <NavigationMenuContent>

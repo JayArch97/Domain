@@ -9,8 +9,14 @@ import {
 } from "@/components/ui/table";
 import { Link } from "react-router";
 import { NavigationHeaderMenu } from "../app_wide_componente/navigation_menu";
+import { useEffect, useState } from "react";
 
 export default function BlogTable() {
+  const [wordCount, setWordCount] = useState(0);
+
+  useEffect(() => {
+    setWordCount(10);
+  });
   return (
     <div
       className="
@@ -24,7 +30,6 @@ export default function BlogTable() {
  "
     >
       <NavigationHeaderMenu />
-
       <Table className="w-[77%] mx-auto border-separate bg-white border-spacing-y-1 mt-4 rounded-md border-blue-200 px-1 py-1 dark:border-slate-400 dark:bg-transparent">
         <TableCaption>A list of my thoughts throughtout time.</TableCaption>
         <TableHeader>
@@ -49,6 +54,81 @@ export default function BlogTable() {
               </Link>
             </TableCell>
             <TableCell>Internal Dialogue</TableCell>
+            <TableCell className="text-right">{wordCount}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">
+              d51a89ae-4bfb-491f-93ab-ad19195ec0c7
+            </TableCell>
+            <TableCell>
+              <Link
+                to="/p"
+                className="border-blue-100 font-bold size-2 border-2 px-2 py-2 rounded-md underline text-shadow-blue-200"
+              >
+                P.V
+              </Link>
+            </TableCell>
+            <TableCell>Matters of the heart</TableCell>
+            <TableCell className="text-right">500.00</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">
+              d51a89ae-4bfb-491f-93ab-ad19195ec0c7
+            </TableCell>
+            <TableCell>
+              <Link
+                to="/relationships"
+                className="border-blue-100 font-bold size-2 border-2 px-2 py-2 rounded-md underline text-shadow-blue-200"
+              >
+                Relationships
+              </Link>
+            </TableCell>
+            <TableCell>Metaphysics that have real world consequences</TableCell>
+            <TableCell className="text-right">500.00</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">
+              d51a89ae-4bfb-491f-93ab-ad19195ec0c7
+            </TableCell>
+            <TableCell>
+              <Link
+                to="/lust"
+                className="border-blue-100 font-bold size-2 border-2 px-2 py-2 rounded-md underline text-shadow-blue-200"
+              >
+                Lust
+              </Link>
+            </TableCell>
+            <TableCell>The strongest of demons</TableCell>
+            <TableCell className="text-right">500.00</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">
+              d51a89ae-4bfb-491f-93ab-ad19195ec0c7
+            </TableCell>
+            <TableCell>
+              <Link
+                to="/failure"
+                className="border-blue-100 font-bold size-2 border-2 px-2 py-2 rounded-md underline text-shadow-blue-200"
+              >
+                Failure
+              </Link>
+            </TableCell>
+            <TableCell>A subject I am well versed in</TableCell>
+            <TableCell className="text-right">500.00</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">
+              d51a89ae-4bfb-491f-93ab-ad19195ec0c7
+            </TableCell>
+            <TableCell>
+              <Link
+                to="/prayer"
+                className="border-blue-100 font-bold size-2 border-2 px-2 py-2 rounded-md underline text-shadow-blue-200"
+              >
+                Lust
+              </Link>
+            </TableCell>
+            <TableCell>A new frontier</TableCell>
             <TableCell className="text-right">500.00</TableCell>
           </TableRow>
         </TableBody>
